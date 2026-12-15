@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Login System</title>
+</head>
+<body>
+
+    <h2>LOGIN</h2>
+
+    <form id="loginForm">
+
+        <label for="username">Username:</label><br>
+        <input type="text" id="username" placeholder="Enter username">
+        <br><br>
+
+        <label for="password">Password:</label><br>
+        <input type="password" id="password" placeholder="Enter password">
+        <br><br>
+
+        <button type="submit" id="loginBtn">Login</button>
+
+        <p id="message"></p>
+
+        <p id="attempts">Attempts left: 3</p>
+
+    </form>
+
+    <script>
+
+        const validUsername = "Juvel";
+        const validPassword = "111004";
+
+        
+        let attemptsLeft = 3;
+
+       
+        const loginForm = document.getElementById("loginForm");
+        const username = document.getElementById("username");
+        const password = document.getElementById("password");
+        const loginBtn = document.getElementById("loginBtn");
+        const message = document.getElementById("message");
+        const attempts = document.getElementById("attempts");
+
+        
+        loginForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            
+            const enteredUsername = username.value;
+            const enteredPassword = password.value;
+
+            
+            if (
+                enteredUsername === validUsername &&
+                enteredPassword === validPassword
+            ) {
+
+                message.textContent = "WOWW!, Very good!, " + enteredUsername + ".";
+               
+
+                loginBtn.disabled = true;
+                username.disabled = true;
+                password.disabled = true;
+
+            } else {
+
+                
+                attemptsLeft--;
+
+                message.textContent = "Invalid credential";
+
+                
+                attempts.textContent = "Attempts left: " + attemptsLeft;
+
+                
+                if (attemptsLeft === 0) {
+
+                    message.textContent = "Wala kang bitaw, boii!! Login disabled.";
+                    loginBtn.disabled = true;
+                    username.disabled = true;
+                    password.disabled = true;
+
+                }
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
